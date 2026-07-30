@@ -19,6 +19,9 @@ SetControlDelay -1
 CoordMode "Mouse", "Screen"
 
 ; ------------------------------------------------------------
+; VD.ah2 - 仮想デスクトップ操作ライブラリ (VirtualDesktop)
+; 出典: https://github.com/daveM246/AHKMoveToDesktop
+; ライセンス: リポジトリ内にライセンス明記なし（利用時は出典元を確認のこと）
 #Include "VD.ah2"
 
 ; ------------------------------------------------------------

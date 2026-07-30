@@ -1,5 +1,8 @@
 # LayerChange_v2
 
+[![Build and Release](https://github.com/GuyISO/LayerChange/actions/workflows/release.yml/badge.svg)](https://github.com/GuyISO/LayerChange/actions/workflows/release.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 AutoHotkey v2 で動作するキーボードレイヤースクリプトです。  
 **変換キー**・**無変換キー**・**スペースキー** をタップ時と長押し時で使い分け、ホームポジションを維持したまま **カーソル移動・ナビゲーション・テンキー入力・仮想デスクトップ操作・マウス操作** を快適に行えます。
 
@@ -126,6 +129,7 @@ AutoHotkey の事前インストールは不要です。
 | `;` | テンキー `+` |
 | `:` | テンキー `*` |
 | `/` | テンキー `/` |
+| `KANA` (かな) | テンキー `.` |
 | `\` (ろ) | `_` (アンダーバー) |
 
 ---
@@ -175,3 +179,12 @@ AutoHotkey の事前インストールは不要です。
 ## 🛠️ 開発者・メンテナ向け情報
 
 スクリプトのカスタマイズ、キーマップ画像の自動生成（Python）、ビルド手順、および Git タグによる自動リリース運用については、[開発者ガイド (docs/DEVELOPMENT.md)](docs/DEVELOPMENT.md) を参照してください。
+
+---
+
+## 📄 ライセンス
+
+本プロジェクトは [MIT License](LICENSE) のもとで公開されています。  
+詳細は [LICENSE](LICENSE) ファイルを参照してください。
+
+仮想デスクトップ操作ライブラリ `VD.ah2` は [daveM246/AHKMoveToDesktop](https://github.com/daveM246/AHKMoveToDesktop) から取得しています。

@@ -4,8 +4,15 @@
 # System & Editor files
 .DS_Store
 Thumbs.db
+Desktop.ini
 *.log
 *.tmp
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
 
 # Python / Keymap generator cache
 __pycache__/
