@@ -45,7 +45,7 @@ key_widths = {
 # キー名 → 画像上に表示するアクション文字列
 # '\n' で改行すると、画像内のアクションラベルが複数行になる
 
-# 変換レイヤー: 左手カーソル操作 / 右手ナビゲーション
+# 変換レイヤー: 左手カーソル操作 / 右手ナビゲーション / 手前：記号代替
 map_conv = {
     '1': 'C+S+1', '2': 'C+S+2', '3': 'C+S+3', '4': 'C+S+4', '5': 'C+S+5',
     '6': 'C+S+6', '7': 'C+S+7', '8': 'C+S+8', '9': 'C+S+9', '0': 'C+S+0',
@@ -69,7 +69,7 @@ map_nonconv = {
     'J': 'Num4', 'K': 'Num5', 'L': 'Num6',
     'U': 'Num7', 'I': 'Num8', 'O': 'Num9',
     'H': ':', 'N': '=', 'P': 'Num-', ';': 'Num+', ':': 'Num*', '/': 'Num/', '\\': '_',
-    '無変換': '(Layer)', '変換': 'Num0'
+    '無変換': '(Layer)', '変換': 'Num0', 'KANA': 'Num.'
 }
 
 # スペースレイヤー: マウス操作・ナビゲーション (スペースキー長押しで起動)
@@ -233,7 +233,7 @@ def draw_layout(title, subtitle, mapping, filename):
 if __name__ == "__main__":
     os.makedirs("images", exist_ok=True)
 
-    subtitle_conv = "左手：カーソル操作 / 右手：ナビゲーション"
+    subtitle_conv = "左手：カーソル操作 / 右手：ナビゲーション / 手前：記号代替"
     draw_layout("Convert Layer - 変換レイヤー", subtitle_conv, map_conv, "images/keymap_conv.png")
 
     subtitle_nonconv = "左手：ウィンドウ・仮想デスクトップ操作 / 右手：テンキー代替"
