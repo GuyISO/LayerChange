@@ -1,0 +1,12 @@
+# Executables / Build output
+*.exe
+
+# System & Editor files
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+
+# Python / Keymap generator cache
+__pycache__/
+*.pyc
