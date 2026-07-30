@@ -15,25 +15,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Download AutoHotkey v2 & Ahk2Exe
-        shell: powershell
-        run: |
-          # AutoHotkey v2 のダウンロードと解凍
-          $ahkUrl = "https://www.autohotkey.com/download/ahk-v2.zip"
-          Invoke-WebRequest -Uri $ahkUrl -OutFile "ahk.zip"
-          Expand-Archive -Path "ahk.zip" -DestinationPath "$env:TEMP\AHK2" -Force
-
-          # Ahk2Exe コンパイラのダウンロードと解凍
-          $ahk2exeUrl = "https://github.com/AutoHotkey/Ahk2Exe/releases/latest/download/Ahk2Exe.zip"
-          Invoke-WebRequest -Uri $ahk2exeUrl -OutFile "ahk2exe.zip"
-          Expand-Archive -Path "ahk2exe.zip" -DestinationPath "$env:TEMP\AHK2" -Force
-
       - name: Compile LayerChange_v2.ahk to EXE
-        shell: powershell
-        run: |
-          $compiler = "$env:TEMP\AHK2\Ahk2Exe.exe"
-          $ahkBase = "$env:TEMP\AHK2\AutoHotkey64.exe"
-          & $compiler /in "LayerChange_v2.ahk" /out "LayerChange_v2.exe" /base $ahkBase
+        uses: tamo/action-Ahk2Exe@main
+        with:
+          src: LayerChange_v2.ahk
+          output: LayerChange_v2.exe
 
       - name: Create GitHub Release
         env:
