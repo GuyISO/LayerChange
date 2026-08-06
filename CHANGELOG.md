@@ -4,6 +4,13 @@
 フォーマットは [Keep a Changelog](https://keepachangelog.com/ja/1.1.0/) に基づいています。  
 バージョニングは [Semantic Versioning](https://semver.org/lang/ja/) に準拠しています。
 
+## [Unreleased]
+
+## [v1.0.1] - 2026-08-06
+
+### Fixed
+- **スペースキー入力・確定順序の逆転バグを修正**: `InputHook` アーキテクチャによる全キー監視と `Enter` フックを追加し、スペース離脱直後およびロールオーバー時の Enter 入力でひらがなのまま確定される問題やスペース入力の遅延・順序逆転を解決。
+
 ## [v1.0.0] - 2026-07-30
 
 ### Added
@@ -16,4 +23,5 @@
 - **キーマップ画像自動生成**: `generate_keymaps.py` による JIS配列ベースのキーマップ画像出力
 - **GitHub Actions 自動リリース**: Git タグ Push で `.exe` を自動ビルド・リリース
 
+[v1.0.1]: https://github.com/GuyISO/LayerChange/releases/tag/v1.0.1
 [v1.0.0]: https://github.com/GuyISO/LayerChange/releases/tag/v1.0.0

@@ -115,24 +115,58 @@ $SC07B::{
 #HotIf (layer_state = LAYER_DEFAULT)
 ; ===========================
 ; スペースキー: タップ=Space、長押し=レイヤー
+; InputHook による全キー監視・ロールオーバー制御
 ; ===========================
 $Space::{
     global layer_state, tap_threshold, LAYER_DEFAULT, LAYER_SPACE
 
+    ; すでに別のレイヤーが有効な場合は処理しない
+    if (layer_state != LAYER_DEFAULT)
+        return
+
     ; 押下直後にスペースレイヤーを有効化。
     layer_state := LAYER_SPACE
+    start_time := A_TickCount
 
-    ; KeyWait の 'T' オプションでスレショルド時間キー離脱を監視する。
-    ; 離された瞬間に即座にレイヤーを戻し、キーを送信する（直後のEnter等との順序逆転を防ぐ）。
-    if KeyWait("Space", "T" tap_threshold) {
-        ; タップ: レイヤーを解除して、スペースキーを送信する。
+    ; 全キー監視用の InputHook
+    ih := InputHook("L1 T" tap_threshold)
+    ih.KeyOpt("{All}", "E") ; 全物理キーを EndKey として登録
+    ih.Start()
+
+    ; Space が指から離されるか、他キーが押されるか、タイムアウトするまでループ監視
+    while GetKeyState("Space", "P") && ih.InProgress {
+        Sleep 5
+    }
+    ih.Stop()
+
+    ; 1. タイムアウト前に別のキーが押された場合 (ロールオーバーまたはレイヤー入力)
+    if (ih.EndReason == "EndKey") {
+        end_key := ih.EndKey
+        if IsSpaceLayerKey(end_key) {
+            ; スペースレイヤー内の定義キーが押された場合 ➡ レイヤー操作として継続
+            KeyWait "Space"
+            layer_state := LAYER_DEFAULT
+            if GetKeyState("LButton")
+                Click "Up"
+            if GetKeyState("MButton")
+                Click "Up", "Middle"
+            if GetKeyState("RButton")
+                Click "Up", "Right"
+        } else {
+            ; レイヤー外のキー（Enter等）が押された場合 ➡ 先に Space を送信してロールオーバー復帰
+            layer_state := LAYER_DEFAULT
+            Send "{Space}"
+        }
+    }
+    ; 2. 他キーが押されずに Space が短時間で離された場合 (タップ)
+    else if !GetKeyState("Space", "P") && ((A_TickCount - start_time) < tap_threshold * 1000) {
         layer_state := LAYER_DEFAULT
         Send "{Space}"
-    } else {
-        ; 長押し: 離されるまでレイヤーを維持する。
+    }
+    ; 3. タイムアウトして長押しレイヤーモードに入った場合
+    else {
         KeyWait "Space"
         layer_state := LAYER_DEFAULT
-        ; ドラッグ操作などでマウスボタンが押下状態のままレイヤーが解除された場合のみ安全に解放する
         if GetKeyState("LButton")
             Click "Up"
         if GetKeyState("MButton")
@@ -141,6 +175,10 @@ $Space::{
             Click "Up", "Right"
     }
 }
+
+; Enter / NumpadEnter の OS 直送を防ぎ、SendInput キューを並列同期させるフック
+$Enter::Send "{Enter}"
+$NumpadEnter::Send "{NumpadEnter}"
 
 #HotIf
 
@@ -456,4 +494,16 @@ MoveMouse() {
         Sleep 10
     }
     is_moving := false
+}
+
+; スペースレイヤーのアクション・無効化対象キー判定
+IsSpaceLayerKey(keyName) {
+    static keys := Map(
+        "1",1, "2",1, "3",1, "4",1, "5",1, "6",1, "7",1, "8",1, "9",1, "0",1,
+        "q",1, "w",1, "e",1, "r",1, "t",1, "y",1, "u",1, "i",1, "o",1, "p",1,
+        "a",1, "s",1, "d",1, "f",1, "g",1, "h",1, "j",1, "k",1, "l",1,
+        "z",1, "x",1, "c",1, "v",1, "b",1, "n",1, "m",1, ",",1, ".",1, "/",1,
+        "@",1, "[",1, "]",1, ";",1, ":",1, "\",1, "sc07b",1, "sc079",1
+    )
+    return keys.Has(StrLower(keyName))
 }
