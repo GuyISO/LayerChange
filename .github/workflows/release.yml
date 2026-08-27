@@ -21,8 +21,14 @@ jobs:
           src: LayerChange_v2.ahk
           output: LayerChange_v2.exe
 
+      - name: Compile SpaceLayer.ahk to EXE
+        uses: tamo/action-Ahk2Exe@main
+        with:
+          src: SpaceLayer.ahk
+          output: SpaceLayer.exe
+
       - name: Create GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create ${{ github.ref_name }} LayerChange_v2.exe LayerChange_v2.ahk --title "${{ github.ref_name }}" --generate-notes
+          gh release create ${{ github.ref_name }} LayerChange_v2.exe LayerChange_v2.ahk SpaceLayer.exe SpaceLayer.ahk --title "${{ github.ref_name }}" --generate-notes

@@ -8,7 +8,8 @@
 
 ```
 LayerChange/
-├── LayerChange_v2.ahk         # メインの AutoHotkey v2 スクリプト
+├── LayerChange_v2.ahk         # 変換・無変換レイヤー用 AutoHotkey v2 スクリプト
+├── SpaceLayer.ahk             # スペースレイヤー用 AutoHotkey v2 スクリプト
 ├── generate_keymaps.py        # キーマップ画像（PNG）を自動生成する Python スクリプト
 ├── VD.ah2                     # 仮想デスクトップ操作用ライブラリ (VirtualDesktop)
 ├── images/                    # generate_keymaps.py が出力するキーマップ画像格納フォルダ
@@ -123,9 +124,9 @@ SC07B:: ...
    ```
 
 3. **GitHub Actions による自動処理**:
-   - `LayerChange_v2.ahk` を最新の Ahk2Exe で `LayerChange_v2.exe` にコンパイル
-   - GitHub Releases ページに `v1.0.0` のリリースノートを自動生成
-   - 添付アセットとして `LayerChange_v2.exe` とソース `LayerChange_v2.ahk` を自動アタッチ
+   - `LayerChange_v2.ahk` および `SpaceLayer.ahk` を最新の Ahk2Exe で `.exe` にコンパイル
+   - GitHub Releases ページに `v1.1.0` 等のリリースノートを自動生成
+   - 添付アセットとして `LayerChange_v2.exe` / `LayerChange_v2.ahk` / `SpaceLayer.exe` / `SpaceLayer.ahk` を自動アタッチ
 
 ---
 
@@ -135,11 +136,10 @@ CI/CDを使わずにローカル環境でビルド・リリースを作成する
 
 1. **Ahk2Exe によるコンパイル**:
    - Ahk2Exe を起動
-   - **Source**: `LayerChange_v2.ahk`
-   - **Base File**: `AutoHotkey64.exe` (v2.x)
-   - **Destination**: `LayerChange_v2.exe` を指定して Convert を実行
+   - `LayerChange_v2.ahk` ➡ `LayerChange_v2.exe`
+   - `SpaceLayer.ahk` ➡ `SpaceLayer.exe`
 
 2. **GitHub CLI によるリリース作成**:
    ```bash
-   gh release create v1.0.0 LayerChange_v2.exe LayerChange_v2.ahk --title "v1.0.0" --generate-notes
+   gh release create v1.1.0 LayerChange_v2.exe LayerChange_v2.ahk SpaceLayer.exe SpaceLayer.ahk --title "v1.1.0" --generate-notes
    ```

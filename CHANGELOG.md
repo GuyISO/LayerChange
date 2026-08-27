@@ -6,6 +6,11 @@
 
 ## [Unreleased]
 
+## [v1.1.0] - 2026-08-27
+
+### Changed
+- **スペースレイヤーの独立スクリプト化**: 挙動の安定化と保守性向上のため、スペースレイヤーを `SpaceLayer.ahk` として別ファイルに分離。 `LayerChange_v2.ahk` を変換・無変換レイヤー専用スクリプトとして軽量化。
+
 ## [v1.0.1] - 2026-08-06
 
 ### Fixed
@@ -23,5 +28,6 @@
 - **キーマップ画像自動生成**: `generate_keymaps.py` による JIS配列ベースのキーマップ画像出力
 - **GitHub Actions 自動リリース**: Git タグ Push で `.exe` を自動ビルド・リリース
 
+[v1.1.0]: https://github.com/GuyISO/LayerChange/releases/tag/v1.1.0
 [v1.0.1]: https://github.com/GuyISO/LayerChange/releases/tag/v1.0.1
 [v1.0.0]: https://github.com/GuyISO/LayerChange/releases/tag/v1.0.0

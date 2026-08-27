@@ -2,11 +2,12 @@
 # generate_keymaps.py
 # キーマップ画像の自動生成スクリプト
 #
-# LayerChange_v2.ahk で定義されている変換/無変換レイヤーの
-# キー割り当てを、JIS配列キーボード風の画像として出力する。
+# LayerChange_v2.ahk および SpaceLayer.ahk で定義されている
+# 変換 / 無変換 / スペースレイヤーのキー割り当てを、
+# JIS配列キーボード風の画像として出力する。
 #
 # 依存: Python 3.x, Pillow (pip install Pillow)
-# 出力: images/keymap_conv.png, images/keymap_nonconv.png
+# 出力: images/keymap_conv.png, images/keymap_nonconv.png, images/keymap_space.png
 # 実行: python generate_keymaps.py
 # ------------------------------------------------------------
 
